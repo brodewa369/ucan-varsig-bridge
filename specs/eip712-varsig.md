@@ -114,6 +114,11 @@ implied by header + issuer DID.
 | `argsHash` | `bytes32` | `keccak256(DAG-CBOR(args))` |
 | `prfHash` | `bytes32` | `keccak256(DAG-CBOR(prf))` |
 
+The optional `cause` (receipt CID) is **not** a field of `UcanInvocation`: it is
+provenance rather than authority and stays committed through `sigPayloadHash`.
+A profile that wants it displayed can define a separate primaryType (same as
+a profile that wants `asset`/limits visible).
+
 ### 3.3 Derivation rules
 
 - `SigPayload = { h, "<tag>": payload }` with the tag `ucan/dlg@1.0.0` or
@@ -240,6 +245,10 @@ Tracked upstream rather than solved here:
   unregistered).
 - varsig **#28** — full-`SigPayload` commitment (accepted here via
   `sigPayloadHash`).
+- varsig **#27** discussion (2026-12-29): minikwave (Blockwave Labs) adopts
+  §3.1/§3.2 as the canonical v0.2.0 target (`sigPayloadHash`, `nonce` as
+  `bytes`, `metaHash`, `prfHash = keccak256(DAG-CBOR(prf))` over CID links in
+  payload order); `cause` stays out of `UcanInvocation`.
 - varsig **#13** — PR adding JWS + EIP-712 test vectors (open since 2024).
 - varsig **#12** — whether detached signatures must cover the algorithm choice.
 - delegation **#29** — delegation payloads carry no `prf`; derivations here do not
