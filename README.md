@@ -31,18 +31,20 @@ bytes, with executable evidence instead of prose.
 | `src/varsig.js` | varsig v1 header codec (uvarint, secp256k1/SHA codes, provisional `0xE712` payload encoding) |
 | `src/eip712.js` | Typed-data builders (delegation + invocation), `eth_signTypedData_v4` JSON, sign and verify via [viem](https://viem.sh) |
 | `src/webauthn.js` | WebAuthn assertion verification (client data, flags, rpIdHash, P-256 signature) and challenge helper |
-| `src/receipt.js` | Receipt payload builder following `ucan-wg/receipt` PR #2 (receipt = invocation of `/ucan/assert/receipt`) |
+| `src/receipt.js` | Receipt payload builder + `verifyReceiptPayload` for `ucan-wg/receipt` PR #2 (receipt = invocation of `/ucan/assert/receipt`) |
 | `src/did.js` | `did:pkh:eip155:<chainId>:<address>` helpers |
 | `vectors/eip712-vectors.json` | 8 deterministic vectors: valid delegation/invocation, wrong domain, tamper, header swap, expiry, null subject, verifyingContract mismatch |
+| `vectors/receipt-vectors.json` | 12 payload-level Receipt conformance vectors for `ucan-wg/receipt` PR #2 (c78f580): ok, refusal, result union, task mismatch, aud, exp, prf, cmd |
 | `vectors/ucan-spec-1.0.0-delegation.json` | Copy of the `ucan-wg/spec` 1.0.0 fixture used to round-trip the CBOR/envelope layer |
-| `test/` | 26 `node --test` cases (vectors, varsig header vs. the UCAN README example, Ed25519 fixture signature, WebAuthn, receipt) |
+| `test/` | 39 `node --test` cases (EIP-712 vectors, varsig header vs. the UCAN README example, Ed25519 fixture signature, WebAuthn, receipt + receipt vectors) |
 
 ## Quick start
 
 ```bash
 npm install
-npm test          # 26 tests
+npm test          # 39 tests
 npm run vectors   # regenerate vectors/eip712-vectors.json
+npm run vectors:receipt  # regenerate vectors/receipt-vectors.json
 npm run demo      # prints a MetaMask-signable delegation + verifies it end to end
 ```
 
@@ -77,6 +79,34 @@ The verifier rebuilds the typed data from the envelope — it never trusts a
 wallet-side copy — recovers the signer, and requires it to equal the address in
 `iss`. `sigPayloadHash` covers the varsig header, so swapping the algorithm or
 encoding breaks the signature (vector `VD-004`).
+
+## Receipt conformance vectors (`ucan-wg/receipt` PR #2)
+
+`vectors/receipt-vectors.json` holds 12 payload-level conformance vectors for
+the draft at `c78f580` (signature-scheme neutral):
+
+| ID | Expect | Covers |
+|---|---|---|
+| R-001 | valid | ok receipt: `ran` = Task CID, `out.ok`, `aud` omitted, `prf: []`, `exp: null` |
+| R-002 | valid | refusal: `out = { error: { message } }` |
+| R-003 / R-004 | invalid `invalid_result_union` | `out` with both / neither of `ok` and `error` |
+| R-005 | invalid `task_mismatch` | `ran` is the CID of a different Task |
+| R-006 | invalid `aud_must_be_omitted` | `aud` present |
+| R-007 | invalid `expired` | `exp` non-null and `at >= exp` |
+| R-008 | valid | `exp: null` semantics (permanent) at a later time |
+| R-009 | invalid `missing_proof_chain` | `iss != sub` with `prf: []` |
+| R-010 | invalid `prf_must_be_empty` | `iss == sub` with non-empty `prf` |
+| R-011 | invalid `not_a_receipt` | `cmd` is not `/ucan/assert/receipt` |
+| R-012 | invalid `missing_exp` | `exp` field absent |
+
+Task CID = CIDv1(DAG-CBOR, SHA-256) of the map `{sub, cmd, args, nonce}` — the
+worked example is in `task` (`preimage`, `taskCid`, `otherTaskCid`). `nonce` is
+standard base64; `ran` and `prf` entries are CID strings.
+`test/receipt-vectors.test.mjs` recomputes the Task CID and runs every vector
+through `verifyReceiptPayload()`.
+
+Proposed upstream location: `ucan-wg/receipt/fixtures/general/` (or
+`fixtures/receipt-vectors.json`), sibling to `fixtures/same-task/` from PR #3.
 
 ## Not in scope (matches RFP 3)
 

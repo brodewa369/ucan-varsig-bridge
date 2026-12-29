@@ -1,0 +1,504 @@
+{
+  "spec": "ucan-wg/receipt PR #2 draft (c78f580) — general conformance vectors v0.1",
+  "generatedAt": "2026-12-29",
+  "notes": [
+    "Payload-level vectors, signature-scheme neutral.",
+    "`nonce` is standard base64; `ran` and prf entries are CID strings (CIDv1, DAG-CBOR, SHA-256).",
+    "Task CID preimage: the DAG-CBOR map {sub, cmd, args, nonce} of the invocation payload.",
+    "`expect.error` matches the ReceiptError code from src/receipt.js verifyReceiptPayload()."
+  ],
+  "envelopeTag": "ucan/inv@1.0.0-rc.1",
+  "task": {
+    "preimage": {
+      "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "cmd": "/example/echo",
+      "args": {
+        "text": "hello"
+      },
+      "nonce": "AQIDBAUGBwgJCgsMDQ4PEA=="
+    },
+    "invocation": {
+      "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+      "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "cmd": "/example/echo",
+      "args": {
+        "text": "hello"
+      },
+      "prf": [],
+      "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+      "exp": 1900000100,
+      "iat": 1899999900
+    },
+    "taskCid": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+    "otherTaskCid": "bafyreihlrbxagp5lykerj4pih7v7hjnhaqm7ax74hen6z2fxe6m2hvugia"
+  },
+  "vectors": [
+    {
+      "id": "R-001",
+      "description": "valid ok receipt: ran = Task CID, out.ok, aud omitted, prf [], exp null",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 1900000000,
+      "receipt": {
+        "iss": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/ucan/assert/receipt",
+        "args": {
+          "ran": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+          "out": {
+            "ok": {
+              "text": "hello"
+            }
+          }
+        },
+        "prf": [],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "exp": null,
+        "iat": 1900000000
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "R-002",
+      "description": "valid refusal: out = { error: { message } } is a valid Receipt result",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 1900000000,
+      "receipt": {
+        "iss": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/ucan/assert/receipt",
+        "args": {
+          "ran": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+          "out": {
+            "error": {
+              "message": "service temporarily unavailable"
+            }
+          }
+        },
+        "prf": [],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "exp": null,
+        "iat": 1900000000
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "R-003",
+      "description": "invalid result union: out has both ok and error",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 1900000000,
+      "receipt": {
+        "iss": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/ucan/assert/receipt",
+        "args": {
+          "ran": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+          "out": {
+            "ok": {
+              "text": "hello"
+            },
+            "error": {
+              "message": "x"
+            }
+          }
+        },
+        "prf": [],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "exp": null,
+        "iat": 1900000000
+      },
+      "expect": {
+        "valid": false,
+        "error": "invalid_result_union"
+      }
+    },
+    {
+      "id": "R-004",
+      "description": "invalid result union: out has neither ok nor error",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 1900000000,
+      "receipt": {
+        "iss": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/ucan/assert/receipt",
+        "args": {
+          "ran": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+          "out": {}
+        },
+        "prf": [],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "exp": null,
+        "iat": 1900000000
+      },
+      "expect": {
+        "valid": false,
+        "error": "invalid_result_union"
+      }
+    },
+    {
+      "id": "R-005",
+      "description": "task mismatch: ran is the CID of a different Task (args text: goodbye)",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 1900000000,
+      "receipt": {
+        "iss": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/ucan/assert/receipt",
+        "args": {
+          "ran": "bafyreihlrbxagp5lykerj4pih7v7hjnhaqm7ax74hen6z2fxe6m2hvugia",
+          "out": {
+            "ok": {
+              "text": "hello"
+            }
+          }
+        },
+        "prf": [],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "exp": null,
+        "iat": 1900000000
+      },
+      "expect": {
+        "valid": false,
+        "error": "task_mismatch"
+      }
+    },
+    {
+      "id": "R-006",
+      "description": "invalid: aud is present (Receipt aud MUST be omitted)",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 1900000000,
+      "receipt": {
+        "iss": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/ucan/assert/receipt",
+        "args": {
+          "ran": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+          "out": {
+            "ok": {
+              "text": "hello"
+            }
+          }
+        },
+        "prf": [],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "exp": null,
+        "iat": 1900000000,
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+      },
+      "expect": {
+        "valid": false,
+        "error": "aud_must_be_omitted"
+      }
+    },
+    {
+      "id": "R-007",
+      "description": "expired: exp non-null and at >= exp",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 1900000000,
+      "receipt": {
+        "iss": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/ucan/assert/receipt",
+        "args": {
+          "ran": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+          "out": {
+            "ok": {
+              "text": "hello"
+            }
+          }
+        },
+        "prf": [],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "exp": 1899999999,
+        "iat": 1900000000
+      },
+      "expect": {
+        "valid": false,
+        "error": "expired"
+      }
+    },
+    {
+      "id": "R-008",
+      "description": "exp null semantics: permanent receipt is valid at any later time",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 2200000000,
+      "receipt": {
+        "iss": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/ucan/assert/receipt",
+        "args": {
+          "ran": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+          "out": {
+            "ok": {
+              "text": "hello"
+            }
+          }
+        },
+        "prf": [],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "exp": null,
+        "iat": 1900000000
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "R-009",
+      "description": "missing proof chain: iss != sub with prf []",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 1900000000,
+      "receipt": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/ucan/assert/receipt",
+        "args": {
+          "ran": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+          "out": {
+            "ok": {
+              "text": "hello"
+            }
+          }
+        },
+        "prf": [],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "exp": null,
+        "iat": 1900000000
+      },
+      "expect": {
+        "valid": false,
+        "error": "missing_proof_chain"
+      }
+    },
+    {
+      "id": "R-010",
+      "description": "self-issued receipt must have prf [] (iss == sub, prf non-empty)",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 1900000000,
+      "receipt": {
+        "iss": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/ucan/assert/receipt",
+        "args": {
+          "ran": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+          "out": {
+            "ok": {
+              "text": "hello"
+            }
+          }
+        },
+        "prf": [
+          "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni"
+        ],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "exp": null,
+        "iat": 1900000000
+      },
+      "expect": {
+        "valid": false,
+        "error": "prf_must_be_empty"
+      }
+    },
+    {
+      "id": "R-011",
+      "description": "not a receipt: cmd is not /ucan/assert/receipt",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 1900000000,
+      "receipt": {
+        "iss": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "ran": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+          "out": {
+            "ok": {
+              "text": "hello"
+            }
+          }
+        },
+        "prf": [],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "exp": null,
+        "iat": 1900000000
+      },
+      "expect": {
+        "valid": false,
+        "error": "not_a_receipt"
+      }
+    },
+    {
+      "id": "R-012",
+      "description": "missing exp: exp field absent (REQUIRED, may be null)",
+      "invocation": {
+        "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "aud": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/example/echo",
+        "args": {
+          "text": "hello"
+        },
+        "prf": [],
+        "nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "exp": 1900000100,
+        "iat": 1899999900
+      },
+      "at": 1900000000,
+      "receipt": {
+        "iss": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "cmd": "/ucan/assert/receipt",
+        "args": {
+          "ran": "bafyreigtpm4hvfhftvwvg6isrrvxieiq56t7eiakshojrjjngogdfmnhni",
+          "out": {
+            "ok": {
+              "text": "hello"
+            }
+          }
+        },
+        "prf": [],
+        "nonce": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "iat": 1900000000
+      },
+      "expect": {
+        "valid": false,
+        "error": "missing_exp"
+      }
+    }
+  ]
+}
