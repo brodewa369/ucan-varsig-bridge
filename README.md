@@ -105,6 +105,11 @@ standard base64; `ran` and `prf` entries are CID strings.
 `test/receipt-vectors.test.mjs` recomputes the Task CID and runs every vector
 through `verifyReceiptPayload()`.
 
+Cross-implementation check: Veridex at `bc61473` reproduced the worked Task CID
+and matched all 12 accept/reject decisions (see the ucan-wg/receipt PR #2
+discussion, 2026-12-29). R-009 is a payload-level rule check — it does not
+exercise delegated proof-chain validation.
+
 Proposed upstream location: `ucan-wg/receipt/fixtures/general/` (or
 `fixtures/receipt-vectors.json`), sibling to `fixtures/same-task/` from PR #3.
 

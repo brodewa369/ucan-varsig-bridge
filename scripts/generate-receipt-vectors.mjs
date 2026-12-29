@@ -90,7 +90,7 @@ add('R-007', 'expired: exp non-null and at >= exp', {
   exp: AT - 1,
 }, { valid: false, error: 'expired' });
 add('R-008', 'exp null semantics: permanent receipt is valid at any later time', baseReceipt, { valid: true }, { at: 2200000000 });
-add('R-009', 'missing proof chain: iss != sub with prf []', {
+add('R-009', 'missing proof chain: iss != sub with prf [] (payload-level check only; does not exercise delegated proof-chain validation)', {
   ...baseReceipt,
   iss: INVOKER,
 }, { valid: false, error: 'missing_proof_chain' });

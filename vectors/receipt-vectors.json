@@ -345,7 +345,7 @@
     },
     {
       "id": "R-009",
-      "description": "missing proof chain: iss != sub with prf []",
+      "description": "missing proof chain: iss != sub with prf [] (payload-level check only; does not exercise delegated proof-chain validation)",
       "invocation": {
         "iss": "did:key:z6MkmJceVoQSHs45cReEXoLtWm1wosCG8RLxfKwhxoqzoTkC",
         "sub": "did:pkh:eip155:314159:0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
